@@ -4,19 +4,44 @@ const { db } = require("../config/db");
 
 // Os unicos valores aceitos (use na validacao):
 const PRIORIDADES = ["baixa", "media", "alta"];
-const STATUS = ["a_fazer", "fazendo", "feita"];
-
+const STATUS = ["a _fazer", "fazendo", "feita"];
 async function listarTarefas(filtros) {
-const [linhas] = await db.query("SELECT * FROM tarefas");
-let resultado = linhas;
-return resultado;
+  const [linhas] = await db.query("SELECT * FROM tarefas");
+  let resultado = linhas;
+  return resultado;
 }
 
 async function buscarTarefaPorId(id) {
-const [linhas] = await db.query("SELECT * FROM tarefas WHERE id = ?", [
-id,
-]);
-return linhas[0];
+  const [linhas] = await db.query("SELECT * FROM tarefas WHERE id = ?", [id]);
+  return linhas[0];
 }
 
-module.exports = {listarTarefas,buscarTarefaPorId};
+async function criarTarefa(dados) {
+  const [resultado] = await db.query(
+    "INSERT INTO tarefas (titulo, prioridade, status) VALUES (?, ?, ?)",
+    [dados.titulo, dados.prioridade, dados.status],
+  );
+  return await buscarTarefaPorId(resultado.insertId);
+}
+
+async function atualizarTarefa(id, dados) {
+  const [resultado] = await db.query(
+    "UPDATE tarefas SET titulo = ?, prioridade = ?, status = ? WHERE id = ?",
+    [dados.titulo, dados.prioridade, dados.status, id],
+  );
+  if (resultado.affectedRows === 0) return null;
+  return await buscarTarefaPorId(id);
+}
+
+async function atualizarParcialTarefa(id, dados) {
+  const tarefa = await buscarTarefaPorId(id);
+  if (!tarefa) return null;
+  if (dados.titulo !== undefined) tarefa.titulo = dados.titulo;
+  if (dados.prioridade !== undefined) tarefa.prioridade = dados.prioridade;
+  if (dados.status !== undefined) tarefa.status = dados.status;
+  return await atualizarTarefa(id, tarefa);
+}
+
+
+
+module.exports = { listarTarefas, buscarTarefaPorId, criarTarefa,atualizarTarefa, atualizarParcialTarefa};
