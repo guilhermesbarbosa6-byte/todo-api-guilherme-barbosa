@@ -21,8 +21,8 @@ _(Sprint 2: uma linha para cada rota da API)_
 | GET | /tarefas | _(preencher)_ | 200 |
 
 ## Diagrama de classes
+<img width="348" height="182" alt="image" src="https://github.com/user-attachments/assets/b98fb15e-87e8-447a-92e5-97688503d159" />
 
-![Diagrama de classes](/todo-api-guilherme-barbosa/docs/diagrama-classes.pngg)
 
 ---
 
