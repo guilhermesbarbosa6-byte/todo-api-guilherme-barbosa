@@ -1,6 +1,6 @@
 # API de Tarefas
 
-**Aluno(a):** _(preencher)_
+**Aluno(a):** _(Guilherme Barbosa)_
 
 API de gestão de tarefas feita com Node.js, Express e MySQL, no padrão MVC.
 
@@ -22,7 +22,7 @@ _(Sprint 2: uma linha para cada rota da API)_
 
 ## Diagrama de classes
 
-![Diagrama de classes](docs/diagrama-classes.png)
+![Diagrama de classes](/todo-api-guilherme-barbosa/docs/diagrama-classes.pngg)
 
 ---
 
