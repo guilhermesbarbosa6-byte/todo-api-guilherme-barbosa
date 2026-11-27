@@ -21,6 +21,7 @@ _(Sprint 2: uma linha para cada rota da API)_
 | GET | /tarefas | _(preencher)_ | 200 |
 
 ## Diagrama de classes
+<img width="348" height="182" alt="image" src="https://github.com/user-attachments/assets/b98fb15e-87e8-447a-92e5-97688503d159" />
 
 ![Diagrama de classes](/todo-api-guilherme-barbosa/docs/diagrama-classes.pngg)
 
@@ -33,8 +34,7 @@ _(Sprint 2: uma linha para cada rota da API)_
 ## Sprint 1 — Tarefas
 
 **Quadro no início:**
-
-![Quadro no início do Sprint 1](docs/sprint1-inicio.png)
+<img width="1357" height="893" alt="image" src="https://github.com/user-attachments/assets/55d3d7eb-c5a6-407c-b1f4-6861208ddc6f" />
 
 **Quadro no fim:**
 
