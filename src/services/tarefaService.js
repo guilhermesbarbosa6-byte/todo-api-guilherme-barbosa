@@ -4,7 +4,7 @@ const { db } = require("../config/db");
 
 // Os unicos valores aceitos (use na validacao):
 const PRIORIDADES = ["baixa", "media", "alta"];
-const STATUS = ["a _fazer", "fazendo", "feita"];
+const STATUS = ["a_fazer", "fazendo", "feita"];
 async function listarTarefas(filtros) {
   const [linhas] = await db.query("SELECT * FROM tarefas");
   let resultado = linhas;
@@ -47,6 +47,25 @@ async function deletarTarefa(id) {
   return resultado.affectedRows > 0;
 }
 
+function validarTarefa(dados, completo) {
+  if (!dados) return "Envie os dados da tarefa em JSON";
+
+  if (completo && !dados.titulo) return "O titulo e obrigatorio";
+  if (completo && !dados.prioridade) return "A prioridade e obrigatoria";
+  if (completo && !dados.status) return "O status e obrigatorio";
+
+  if (
+    dados.prioridade !== undefined &&
+    !PRIORIDADES.includes(dados.prioridade)
+  ) {
+    return "A prioridade deve ser baixa, media ou alta";
+  }
+  if (dados.status !== undefined && !STATUS.includes(dados.status)) {
+    return "O status deve ser a_fazer, fazendo ou feita";
+  }
+
+  return null;
+}
 
 
-module.exports = { listarTarefas, buscarTarefaPorId, criarTarefa,atualizarTarefa, atualizarParcialTarefa,deletarTarefa};
+module.exports = { listarTarefas, buscarTarefaPorId, criarTarefa,atualizarTarefa, atualizarParcialTarefa,deletarTarefa,validarTarefa};
